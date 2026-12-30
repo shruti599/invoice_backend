@@ -1,5 +1,10 @@
 const swaggerJsdoc = require('swagger-jsdoc');
 
+const apiBaseUrl = process.env.API_BASE_URL;
+if (!apiBaseUrl) {
+  throw new Error('Missing required environment variable: API_BASE_URL');
+}
+
 const options = {
   definition: {
     openapi: '3.0.0',
@@ -10,7 +15,7 @@ const options = {
     },
     servers: [
       {
-        url: 'http://localhost:3000',
+        url: apiBaseUrl,
       },
     ],
   },
